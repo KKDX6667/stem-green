@@ -234,6 +234,7 @@ body:not([data-tab=serre]):not([data-tab=options]) .scene{display:none}
 .lbox input{font:600 22px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:46px;width:100%}
 .lbox #lvUrl{font:15px Inter,sans-serif;letter-spacing:0;text-transform:none;min-height:42px;margin-top:4px}
 .lvseen{display:flex;flex-wrap:wrap;gap:8px}.lvseen .note{margin:0}
+body.lvwait main,body.lvwait .scene .hud{opacity:.4;transition:opacity .3s}
 .liveNote{display:none}body.live .liveNote{display:block}
 body.live .sim,body.live #speed,body.live #demoBtn,body.live [data-ft],body.live #ackBtn{display:none!important}
 body.live .outs input,body.live .outs .tg{pointer-events:none;opacity:.6}
@@ -1837,7 +1838,7 @@ function liveStep(dt){let ms=Date.now()-S.start;if(ms>=864e5){const n=new Date()
   if(S.out[0]&&!S.sf.tankEmpty)S.en.water+=0.02*dt;
   account(dt,d);dgStep(dt);
   const w=warning();if(w!==S.warn){if(w){log("warn",[["@warn",w]]);S.beepUntil=S.t*1000+1500}S.warn=w}}
-function liveUI(){const bar=$("livebar");document.querySelectorAll("#src button").forEach(b=>b.classList.toggle("on",(b.dataset.src==="live")===LIVE.on));
+function liveUI(){const bar=$("livebar");document.body.classList.toggle("lvwait",LIVE.on&&!LIVE.last);document.querySelectorAll("#src button").forEach(b=>b.classList.toggle("on",(b.dataset.src==="live")===LIVE.on));
   if(!LIVE.on){bar.hidden=true;return}bar.hidden=false;const age=Date.now()-LIVE.last;let txt,c="";
   if(LIVE.st==="err"&&(!LIVE.last||age>=90000)){txt=t("lvErr");c="b"}
   else if(!LIVE.last)txt=LIVE.st==="on"?fill(t("lvWait"),[LIVE.id]):t("lvConn");
